@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1팀 체납관리 홈 ver.26</title>
+<title>1팀 체납관리 홈 ver.25</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -2253,48 +2253,15 @@ renderStatic(); render(); route();
 .rptdlg .done{display:none}.rptdlg .done.on{display:block}
 .rptdlg .done h4{margin:0 0 8px;font-size:14px}
 .rptdlg .done .row{justify-content:flex-start;margin-bottom:12px}
-.rptpv-mask{position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:10000;display:none;flex-direction:column;align-items:center;padding:18px 16px;overflow:auto}
-.rptpv-mask.on{display:flex}
-.rptpv-bar{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px 10px 0 0;position:sticky;top:0;z-index:2;flex-wrap:wrap}
-.rptpv-bar .ttl{font-weight:700;font-size:14px}
-.rptpv-bar .acts{display:flex;gap:8px;flex-wrap:wrap}
-.rptpv-bar button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;border-radius:7px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
-.rptpv-bar button.pri{background:#2563eb;border-color:#2563eb}
-.rptpv-sheet{width:100%;max-width:860px;background:#fff;color:#1e293b;padding:34px 38px 42px;border-radius:0 0 10px 10px;box-shadow:0 18px 48px rgba(0,0,0,.32);font-family:'Malgun Gothic','맑은 고딕',sans-serif;line-height:1.5;box-sizing:border-box}
-.rptpv-sheet h1{margin:0 0 6px;font-size:21px;color:#1b365d;border-bottom:2.5px solid #1b365d;padding-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
-.rptpv-sheet .sub{font-size:12.5px;color:#475569;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:14px}
-.rptpv-sheet .badge{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700}
-.rptpv-sheet h2{margin:20px 0 8px;font-size:15px;color:#1b365d;border-left:4px solid #1b365d;padding-left:9px}
-.rptpv-sheet .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 14px}
-.rptpv-sheet .kpi{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px}
-.rptpv-sheet .kpi .k{font-size:11.5px;color:#64748b;margin-bottom:3px}
-.rptpv-sheet .kpi .v{font-size:18px;font-weight:700;color:#0f172a}
-.rptpv-sheet .kpi .s{font-size:11.5px;color:#475569;margin-top:2px}
-.rptpv-sheet table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 12px}
-.rptpv-sheet th{background:#e8eef5;color:#1b365d;padding:7px 8px;border-top:1.5px solid #64748b;border-bottom:1px solid #94a3b8;text-align:center;font-weight:700}
-.rptpv-sheet td{padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right}
-.rptpv-sheet td.l{text-align:left;font-weight:600;color:#0f172a}
-.rptpv-sheet tr.tot td{background:#f1f5f9;font-weight:700;border-top:1px solid #94a3b8}
-.rptpv-sheet .svgbox{margin:8px 0 12px;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;background:#fff}
-.rptpv-sheet .critgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;font-size:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px}
-@media (max-width:680px){.rptpv-sheet{padding:20px 16px}.rptpv-sheet .kpis{grid-template-columns:repeat(2,1fr)}.rptpv-sheet .critgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.rptdlg .spin{animation:none}}
-@media print{
-  body.rpt-printing > *:not(#rptPvMask){display:none!important}
-  body.rpt-printing #rptPvMask{position:static!important;background:#fff!important;padding:0!important;overflow:visible!important;display:block!important}
-  body.rpt-printing .rptpv-bar{display:none!important}
-  body.rpt-printing .rptpv-sheet{max-width:none!important;box-shadow:none!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body.rpt-printing h2{break-after:avoid}
-  body.rpt-printing table,body.rpt-printing .svgbox,body.rpt-printing .kpis{break-inside:avoid}
-}
 </style>
 <div class="rptmask" id="rptMask" role="dialog" aria-modal="true" aria-labelledby="rptTitle">
   <div class="rptdlg">
     <h3 id="rptTitle">월 체납관리 현황 보고서</h3>
-    <p class="lead">현재 대시보드 자료로 보고서를 만듭니다. 별도 설치 없이 브라우저에서 바로 보고서를 확인·PDF 저장할 수 있으며, 로컬 한글 생성기(.bat)가 켜져 있으면 한글(.hwpx) 원본도 함께 만듭니다.</p>
-    <dl><dt>기준월</dt><dd id="rptMonth">-</dd><dt>보고서 자료</dt><dd id="rptSrc">-</dd><dt>생성 방식</dt><dd id="rptSrv">확인 중…</dd></dl>
+    <p class="lead">확정 보고서와 같은 양식·규칙으로 한글(hwpx)과 PDF를 만듭니다. 이 PC의 보고서 생성기가 켜져 있어야 해요.</p>
+    <dl><dt>기준월</dt><dd id="rptMonth">-</dd><dt>보고서 자료</dt><dd id="rptSrc">-</dd><dt>생성기</dt><dd id="rptSrv">확인 중…</dd></dl>
     <div class="note" id="rptNote" hidden></div>
-    <div class="prog" id="rptProg"><span class="spin" aria-hidden="true"></span><span id="rptProgTx">보고서를 만드는 중이에요</span></div>
+    <div class="prog" id="rptProg"><span class="spin" aria-hidden="true"></span><span id="rptProgTx">보고서를 만드는 중이에요 (보통 1분 정도)</span></div>
     <div class="done" id="rptDone">
       <h4 id="rptDoneTx">보고서가 준비됐어요</h4>
       <div class="row"><a class="b pri" id="rptOpen" target="_blank" rel="noopener">보고서 열기</a><a class="b" id="rptHwpx">한글(.hwpx) 저장</a><a class="b" id="rptPdf">PDF 저장</a></div>
@@ -2302,222 +2269,48 @@ renderStatic(); render(); route();
     <div class="row"><button id="rptClose">닫기</button><button class="pri" id="rptGo" disabled>보고서 만들기</button></div>
   </div>
 </div>
-<div class="rptpv-mask" id="rptPvMask" role="dialog" aria-modal="true" aria-label="월 체납관리 현황 보고서 미리보기">
-  <div class="rptpv-bar">
-    <span class="ttl" id="rptPvTitle">월 체납관리 현황 보고서 (브라우저 생성)</span>
-    <div class="acts">
-      <button type="button" class="pri" id="rptPvPrint">PDF 저장 / 인쇄</button>
-      <button type="button" id="rptPvDl">HTML 저장</button>
-      <button type="button" id="rptPvClose">닫기</button>
-    </div>
-  </div>
-  <div class="rptpv-sheet" id="rptPvSheet"></div>
-</div>
 <script>
 (() => {
   const SRV = 'http://127.0.0.1:8791';
   const $r = s => document.querySelector(s);
   const btn = document.createElement('button'); btn.className = 'rptbtn'; btn.id = 'rptBtn'; btn.type = 'button'; btn.textContent = '보고서 만들기'; btn.hidden = true;
   document.querySelector('.top').append(btn);
+  // 데이터를 넣었거나 예시를 볼 때만 버튼을 보여 줌 (데이터 넣기·팀 화면 제외)
   const sync = () => { const v = (location.hash || '#data').slice(1); btn.hidden = !LOADED || v === 'data' || v === 'team'; };
   addEventListener('hashchange', () => setTimeout(sync, 0)); setInterval(sync, 700); sync();
   const ym = () => { const b = String(D.base || ''); return b.length >= 7 ? b.slice(0, 4) + b.slice(5, 7) : ''; };
-  let busy = false, srvOn = false, lastHtml = '', lastName = '월결산보고서.html';
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fmtWonM = w => (Math.round(w / 1e5) / 10).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const fmtPct = (a, b) => b ? ((a / b) * 100).toFixed(1) + '%' : '0.0%';
+  let busy = false;
   const note = (msg, kind) => { const n = $r('#rptNote'); n.hidden = !msg; n.className = 'note' + (kind ? ' ' + kind : ''); n.innerHTML = msg || ''; };
   const srcLabel = () => LOADED === 'sample' ? '예시(가상) 데이터' : (D.src || '넣은 데이터');
+  // 전월 세대별 자료: 「전월 대비 추이 보기」에서 전월 자료를 넣으면 RPT_PREV에 보관됨(당월을 다시 넣으면 무효)
   const prevOK = () => typeof RPT_PREV !== 'undefined' && RPT_PREV && D.pbase && RPT_PREV.base === D.pbase && Array.isArray(CUR_IDS) && CUR_IDS.length === (D.hh || []).length;
-
-  function svgBars(items, color) {
-    if (!items.length) return '';
-    const maxV = Math.max(...items.map(x => x.v), 1);
-    const h = items.length * 26 + 10;
-    const rows = items.map((it, i) => {
-      const y = i * 26 + 4;
-      const bw = Math.max(4, Math.round((it.v / maxV) * 430));
-      return `<text x="145" y="${y + 15}" text-anchor="end" font-size="11.5" fill="#1e293b">${esc(it.k)}</text>`
-        + `<rect x="155" y="${y + 3}" width="${bw}" height="15" rx="3" fill="${color}"/>`
-        + `<text x="${162 + bw}" y="${y + 15}" font-size="11.5" font-weight="600" fill="#0f172a">${esc(it.lbl)}</text>`;
-    }).join('');
-    return `<div class="svgbox"><svg viewBox="0 0 680 ${h}" width="100%" height="${h}" xmlns="http://www.w3.org/2000/svg">${rows}</svg></div>`;
-  }
-
-  function buildBrowserReport() {
-    const hh = D.hh || [];
-    const m = ym();
-    const ymTxt = m ? `${m.slice(0, 4)}년 ${+m.slice(4)}월` : '당월';
-    const totalN = hh.length;
-    const totalAmt = hh.reduce((s, r) => s + (+r[4] || 0), 0);
-    const nContract = hh.filter(r => r[2] === '계약').length;
-    const nCancel = hh.filter(r => r[2] === '해약').length;
-    const nMiss = hh.filter(r => r[6] === 0).length;
-    const nNeed = hh.filter(r => r[6] === 1).length;
-    const nHold = hh.filter(r => r[6] === 2).length;
-    const nOk = hh.filter(r => r[6] === 3).length;
-
-    const clsMap = new Map();
-    hh.forEach(r => {
-      const k = r[5] || '미분류';
-      const o = clsMap.get(k) || { n: 0, amt: 0, miss: 0, need: 0 };
-      o.n++; o.amt += (+r[4] || 0);
-      if (r[6] === 0) o.miss++;
-      if (r[6] === 1) o.need++;
-      clsMap.set(k, o);
-    });
-    const clsList = [...clsMap.entries()].sort((a, b) => {
-      const ia = (typeof CLS_ORDER !== 'undefined' ? CLS_ORDER.indexOf(a[0]) : -1);
-      const ib = (typeof CLS_ORDER !== 'undefined' ? CLS_ORDER.indexOf(b[0]) : -1);
-      return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
-    });
-
-    const nextMap = new Map();
-    hh.forEach(r => {
-      const k = r[7] || '없음';
-      nextMap.set(k, (nextMap.get(k) || 0) + 1);
-    });
-    const nextList = [...nextMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
-
-    const guMap = new Map();
-    hh.forEach(r => {
-      const k = String(r[1] || '미상').replace(/^전세\(|\)$/g, '');
-      const o = guMap.get(k) || { n: 0, amt: 0 };
-      o.n++; o.amt += (+r[4] || 0);
-      guMap.set(k, o);
-    });
-    const guList = [...guMap.entries()].sort((a, b) => b[1].amt - a[1].amt).slice(0, 10);
-
-    let momHtml = '';
-    if (prevOK()) {
-      const pRows = RPT_PREV.rows || [];
-      const pN = pRows.length;
-      const pAmt = pRows.reduce((s, r) => s + (+r.amt || +r[4] || 0), 0);
-      const dN = totalN - pN;
-      const dAmt = totalAmt - pAmt;
-      momHtml = `<h2>전월 대비 증감 요약 (${esc(RPT_PREV.base)} → ${esc(D.base)})</h2>
-        <table><thead><tr><th>구분</th><th>전월</th><th>당월</th><th>증감</th><th>증감률</th></tr></thead><tbody>
-        <tr><td class="l">체납 세대수</td><td>${pN.toLocaleString()}세대</td><td>${totalN.toLocaleString()}세대</td><td>${dN >= 0 ? '+' : ''}${dN.toLocaleString()}세대</td><td>${pN ? ((dN / pN) * 100).toFixed(1) + '%' : '-'}</td></tr>
-        <tr><td class="l">총 체납액</td><td>${fmtWonM(pAmt)}백만원</td><td>${fmtWonM(totalAmt)}백만원</td><td>${dAmt >= 0 ? '+' : ''}${fmtWonM(dAmt)}백만원</td><td>${pAmt ? ((dAmt / pAmt) * 100).toFixed(1) + '%' : '-'}</td></tr>
-        </tbody></table>`;
-    }
-
-    const crit = D.crit || { '단기체납_시작_개월': 3, '중기체납_시작_개월': 6, '장기체납_시작_개월': 12, '특수채권_최소_체납개월': 3, '분과심의_보증금잠식률_기준_퍼센트': 50, '예외_최근3개월납부_월임대료_배수': 6, '소송유예_최근3개월납부_월임대료_배수': 3, '강제집행_최근3개월납부_월임대료_배수_이하': 1, '누락_판단_개월': 2 };
-    const nowStr = new Date().toLocaleString('ko-KR');
-
-    const body = `
-      <h1><span>${esc(ymTxt)} 전세임대 체납관리 현황 보고서</span>${LOADED === 'sample' ? '<span class="badge">테스트용 가상 데이터</span>' : ''}</h1>
-      <div class="sub"><span>기준일: <b>${esc(D.base || '-')}</b></span><span>대상 자료: ${esc(srcLabel())}</span><span>생성 시각: ${esc(nowStr)}</span></div>
-
-      <h2>1. 체납 현황 요약</h2>
-      <div class="kpis">
-        <div class="kpi"><div class="k">총 체납세대</div><div class="v">${totalN.toLocaleString()}세대</div><div class="s">계약 ${nContract.toLocaleString()} · 해약 ${nCancel.toLocaleString()}</div></div>
-        <div class="kpi"><div class="k">총 체납액</div><div class="v">${fmtWonM(totalAmt)}백만원</div><div class="s">세대당 평균 ${totalN ? fmtWonM(totalAmt / totalN) : '0.0'}백만원</div></div>
-        <div class="kpi"><div class="k">누락 의심 · 관리필요</div><div class="v">${(nMiss + nNeed).toLocaleString()}세대</div><div class="s">누락 ${nMiss.toLocaleString()} · 관리필요 ${nNeed.toLocaleString()}</div></div>
-        <div class="kpi"><div class="k">익월 재검토 · 관리중</div><div class="v">${(nHold + nOk).toLocaleString()}세대</div><div class="s">재검토 ${nHold.toLocaleString()} · 관리중 ${nOk.toLocaleString()}</div></div>
-      </div>
-      ${momHtml}
-
-      <h2>2. 최종분류별 관리 현황</h2>
-      ${svgBars(clsList.slice(0, 10).map(([k, o]) => ({ k, v: o.n, lbl: `${o.n.toLocaleString()}세대 (${fmtPct(o.n, totalN)})` })), '#2563eb')}
-      <table>
-        <thead><tr><th>최종분류</th><th>세대수</th><th>비중</th><th>체납액(백만원)</th><th>누락 의심</th><th>관리필요</th></tr></thead>
-        <tbody>
-          ${clsList.map(([k, o]) => `<tr><td class="l">${esc(k)}</td><td>${o.n.toLocaleString()}세대</td><td>${fmtPct(o.n, totalN)}</td><td>${fmtWonM(o.amt)}</td><td>${o.miss.toLocaleString()}</td><td>${o.need.toLocaleString()}</td></tr>`).join('')}
-          <tr class="tot"><td class="l">합계</td><td>${totalN.toLocaleString()}세대</td><td>100.0%</td><td>${fmtWonM(totalAmt)}</td><td>${nMiss.toLocaleString()}</td><td>${nNeed.toLocaleString()}</td></tr>
-        </tbody>
-      </table>
-
-      <h2>3. 향후 조치 계획 (다음 할 일 상위 10개)</h2>
-      ${svgBars(nextList.map(([k, n]) => ({ k: k.length > 14 ? k.slice(0, 14) + '…' : k, v: n, lbl: `${n.toLocaleString()}세대 (${fmtPct(n, totalN)})` })), '#0f766e')}
-      <table>
-        <thead><tr><th>다음 조치 항목</th><th>대상 세대수</th><th>비중</th></tr></thead>
-        <tbody>
-          ${nextList.map(([k, n]) => `<tr><td class="l">${esc(k)}</td><td>${n.toLocaleString()}세대</td><td>${fmtPct(n, totalN)}</td></tr>`).join('')}
-        </tbody>
-      </table>
-
-      <h2>4. 지자체별 체납 현황 (체납액 상위 10개)</h2>
-      <table>
-        <thead><tr><th>지자체</th><th>체납 세대수</th><th>비중</th><th>체납액(백만원)</th></tr></thead>
-        <tbody>
-          ${guList.map(([k, o]) => `<tr><td class="l">${esc(k)}</td><td>${o.n.toLocaleString()}세대</td><td>${fmtPct(o.n, totalN)}</td><td>${fmtWonM(o.amt)}</td></tr>`).join('')}
-        </tbody>
-      </table>
-
-      <h2>붙임. 적용된 분류 기준값 및 작성 기준</h2>
-      <div class="critgrid">
-        <div>단기체납 시작: <b>${crit['단기체납_시작_개월'] ?? 3}개월 이상</b></div>
-        <div>중기체납 시작: <b>${crit['중기체납_시작_개월'] ?? 6}개월 이상</b></div>
-        <div>장기체납 시작: <b>${crit['장기체납_시작_개월'] ?? 12}개월 이상</b></div>
-        <div>특수채권 최소: <b>${crit['특수채권_최소_체납개월'] ?? 3}개월 이상</b></div>
-        <div>보증금잠식률: <b>${crit['분과심의_보증금잠식률_기준_퍼센트'] ?? 50}% 이상</b></div>
-        <div>예외(보류) 납부: <b>월임대료 × ${crit['예외_최근3개월납부_월임대료_배수'] ?? 6}배</b></div>
-        <div>소송유예 납부: <b>월임대료 × ${crit['소송유예_최근3개월납부_월임대료_배수'] ?? 3}배</b></div>
-        <div>강제집행 납부: <b>월임대료 × ${crit['강제집행_최근3개월납부_월임대료_배수_이하'] ?? 1}배 이하</b></div>
-        <div>누락 판단 기간: <b>마지막 조치 후 ${crit['누락_판단_개월'] ?? 2}개월</b></div>
-      </div>
-    `;
-    lastName = `체납관리_월결산보고서_${m || '당월'}.html`;
-    lastHtml = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(ymTxt)} 전세임대 체납관리 현황 보고서</title><style>body{font-family:'Malgun Gothic','맑은 고딕',sans-serif;color:#1e293b;max-width:820px;margin:24px auto;padding:0 18px;line-height:1.5}h1{font-size:21px;color:#1b365d;border-bottom:2.5px solid #1b365d;padding-bottom:8px;display:flex;justify-content:space-between}.sub{font-size:12.5px;color:#475569;margin-bottom:16px;display:flex;gap:14px;flex-wrap:wrap}.badge{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;padding:1px 9px;font-size:11.5px}h2{margin:20px 0 8px;font-size:15px;color:#1b365d;border-left:4px solid #1b365d;padding-left:9px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 14px}.kpi{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px}.kpi .k{font-size:11.5px;color:#64748b}.kpi .v{font-size:18px;font-weight:700}.kpi .s{font-size:11.5px;color:#475569}table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 12px}th{background:#e8eef5;color:#1b365d;padding:7px 8px;border-top:1.5px solid #64748b;border-bottom:1px solid #94a3b8}td{padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right}td.l{text-align:left;font-weight:600}tr.tot td{background:#f1f5f9;font-weight:700}.svgbox{margin:8px 0 12px;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px}.critgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;font-size:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>${body}</body></html>`;
-    return { ymTxt, body };
-  }
-
   async function check() {
     const m = ym(); $r('#rptMonth').textContent = m ? `${m.slice(0, 4)}년 ${+m.slice(4)}월 (기준일 ${D.base})` : '-';
     $r('#rptSrc').textContent = `대시보드에 들어간 당월 자료 · ${srcLabel()} · ${(D.hh || []).length.toLocaleString()}세대`;
-    $r('#rptGo').disabled = true; $r('#rptSrv').textContent = '확인 중…'; note(''); srvOn = false;
-    if (!(D.hh || []).length) { $r('#rptSrv').textContent = '-'; note('대시보드에 세대 자료가 없어요. 「데이터 넣기」에서 먼저 자료를 넣어 주세요.', 'err'); return; }
+    $r('#rptGo').disabled = true; $r('#rptSrv').textContent = '확인 중…'; note('');
     try {
-      const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 1200);
-      const r = await fetch(SRV + '/status', { cache: 'no-store', signal: ac.signal }); clearTimeout(tm);
-      await r.json();
-      srvOn = true;
-      $r('#rptSrv').textContent = '로컬 한글 생성기 연결됨 (.hwpx · PDF)';
+      const r = await fetch(SRV + '/status', { cache: 'no-store' }); await r.json();
+      $r('#rptSrv').textContent = '켜져 있음';
+      if (!(D.hh || []).length) { note('대시보드에 세대 자료가 없어요. 「데이터 넣기」에서 먼저 자료를 넣어 주세요.', 'err'); return; }
       if (prevOK()) note(`전월 자료(${RPT_PREV.base} 기준, ${RPT_PREV.rows.length.toLocaleString()}세대)가 있어 <b>전월 대비 보고서</b>로 만들어요. 증감률·해소·신규·관리 효과가 함께 들어갑니다.`);
       else note('전월 자료가 없어 <b>당월 현황 보고서</b>로 만들어요. 전체 현황의 「전월 대비 추이 보기」에서 전월 통합데이터를 넣으면 전월 대비 보고서로 만들어집니다.' + (LOADED === 'sample' ? ' (예시 데이터에는 세대별 전월 자료가 없어요)' : ''));
       $r('#rptGo').disabled = busy;
     } catch (e) {
-      srvOn = false;
-      $r('#rptSrv').textContent = '브라우저 내장 생성 모드 (설치 불필요)';
-      note('별도 프로그램 없이 <b>브라우저에서 바로 보고서를 생성</b>해 미리보기·PDF 저장(인쇄)할 수 있어요.' + (prevOK() ? ` (전월 자료 ${RPT_PREV.base} 대비 포함)` : '') + '<br><span style="color:var(--ink2);font-size:12px">※ 한컴오피스 한글(.hwpx) 원본 파일이 필요할 때만 <b>보고서 생성기 켜기.bat</b>을 실행하세요.</span>');
-      $r('#rptGo').disabled = busy;
+      $r('#rptSrv').textContent = '꺼져 있음';
+      note('보고서 생성기가 꺼져 있어요. <b>dashboard\\report_tool\\보고서 생성기 켜기.bat</b>을 실행한 뒤 이 창을 다시 열어 주세요.', 'err');
     }
   }
   function open() { $r('#rptDone').classList.remove('on'); $r('#rptProg').classList.toggle('on', busy); $r('#rptMask').classList.add('on'); check(); $r('#rptClose').focus(); }
   function close() { $r('#rptMask').classList.remove('on'); btn.focus(); }
-  function closePv() { $r('#rptPvMask').classList.remove('on'); document.body.classList.remove('rpt-printing'); }
   btn.addEventListener('click', open);
   $r('#rptClose').addEventListener('click', close);
   $r('#rptMask').addEventListener('click', e => { if (e.target.id === 'rptMask') close(); });
-  $r('#rptPvClose').addEventListener('click', closePv);
-  $r('#rptPvMask').addEventListener('click', e => { if (e.target.id === 'rptPvMask') closePv(); });
-  $r('#rptPvPrint').addEventListener('click', () => { document.body.classList.add('rpt-printing'); window.print(); });
-  addEventListener('afterprint', () => document.body.classList.remove('rpt-printing'));
-  $r('#rptPvDl').addEventListener('click', () => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([lastHtml], { type: 'text/html;charset=utf-8' }));
-    a.download = lastName; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
-  addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      if ($r('#rptPvMask').classList.contains('on')) closePv();
-      else if ($r('#rptMask').classList.contains('on')) close();
-    }
-  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && $r('#rptMask').classList.contains('on')) close(); });
   $r('#rptGo').addEventListener('click', async () => {
-    if (!srvOn) {
-      const { ymTxt, body } = buildBrowserReport();
-      $r('#rptPvTitle').textContent = `${ymTxt} 전세임대 체납관리 현황 보고서 (브라우저 생성)`;
-      $r('#rptPvSheet').innerHTML = body;
-      $r('#rptMask').classList.remove('on');
-      $r('#rptPvMask').classList.add('on');
-      $r('#rptPvMask').scrollTop = 0;
-      return;
-    }
     const m = ym(); busy = true; note(''); $r('#rptGo').disabled = true; $r('#rptDone').classList.remove('on'); $r('#rptProg').classList.add('on');
     const t0 = Date.now(); const tick = setInterval(() => { $r('#rptProgTx').textContent = `보고서를 만드는 중이에요 (보통 1분 정도) · ${Math.round((Date.now() - t0) / 1000)}초`; }, 1000);
     try {
+      // 대시보드에 지금 들어 있는 당월 세대별 분류 결과를 그대로 보냄 (text/plain이라 사전 확인 요청 없음)
       const crit = D.crit || {}; const payload = { base: D.base, src: srcLabel(), missMonths: crit['누락_판단_개월'] || 2, STAGES: D.STAGES, hh: D.hh };
       if (prevOK()) Object.assign(payload, { ids: CUR_IDS, cur: (typeof RPT_CUR !== 'undefined' && RPT_CUR) || null, prev: { base: RPT_PREV.base, src: RPT_PREV.src, rows: RPT_PREV.rows } });
       const r = await fetch(SRV + '/make', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(payload) }); const j = await r.json();
